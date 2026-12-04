@@ -1,0 +1,15 @@
+{
+  "name": "NSE-BSE Arbitrage Scanner",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postAttachCommand": "streamlit run app.py --server.headless true --server.enableCORS false --server.enableXsrfProtection false",
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": { "label": "Arbitrage Scanner", "onAutoForward": "openBrowser" }
+  },
+  "secrets": {
+    "UPSTOX_API_KEY": { "description": "Upstox app API key" },
+    "UPSTOX_API_SECRET": { "description": "Upstox app API secret" },
+    "UPSTOX_REDIRECT_URI": { "description": "Redirect URI exactly as registered in your Upstox app" }
+  }
+}
